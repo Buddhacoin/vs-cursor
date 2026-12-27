@@ -2,7 +2,7 @@
 
 **Describe an app in Russian or English. Try it in your browser. Download one HTML file.**
 
-[Roadmap · Дорожная карта](ROADMAP.md) · [Try the demo](https://buddhacoin.github.io/vs-cursor/) · [Open weights](weights/model.json) · [Report a failure](https://github.com/Buddhacoin/vs-cursor/issues/new/choose) · [Русский](#по-русски)
+[Try the demo](https://buddhacoin.github.io/vs-cursor/) · [Open weights](weights/model.json) · [Report a failure](https://github.com/Buddhacoin/vs-cursor/issues/new/choose) · [Русский](#по-русски)
 
 VS Cursor is an independent VSotah research project. Our first experiment trains a tiny neural classifier from scratch to choose one of five hand-written apps. The templates produce the code. Version 0.1 cannot write arbitrary software or customize features. This public repository is separate from the private VSotah editor and VIS.
 
@@ -42,7 +42,7 @@ These small, synthetic tests measure routing only. A matching template can still
 
 ## По-русски
 
-**[Дорожная карта](ROADMAP.md)** · **[Открыть демо](https://buddhacoin.github.io/vs-cursor/)** · [Скачать веса](https://github.com/Buddhacoin/vs-cursor/releases/latest/download/model.json) · [Предложить улучшение](https://github.com/Buddhacoin/vs-cursor/issues/new/choose)
+**[Открыть демо](https://buddhacoin.github.io/vs-cursor/)** · [Скачать веса](https://github.com/Buddhacoin/vs-cursor/releases/latest/download/model.json) · [Предложить улучшение](https://github.com/Buddhacoin/vs-cursor/issues/new/choose)
 
 Введите «Сделай список задач», «Таймер», «Заметки», «Счётчик» или «Калькулятор». Нейросеть выберет один из пяти готовых шаблонов. Проверьте приложение в браузере и скачайте HTML. Предпросмотр временный, а в скачанных списках и заметках данные могут сохраняться в хранилище браузера. Запрос обрабатывается локально.
 
