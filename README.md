@@ -8,15 +8,33 @@
 
 ---
 
-## What happens if the service disappears tomorrow?
+# VS Cursor — Technology Should Belong to the People
 
-You should still be able to open your project, run the model and build something new.
+Artificial intelligence is one of humanity’s greatest achievements. Yet today, we are witnessing a paradox: technologies that were meant to expand the boundaries of human potential are themselves becoming instruments of restriction.
 
-People invest months learning a tool. They teach with it, build businesses around it and share what they discover. A change in pricing, access or policy can put all that work out of reach overnight.
+Major technology corporations, such as Anthropic, that once promised to change the world for the better are restricting access to their products, blocking users, and building digital borders. People who have spent years mastering these technologies, helping improve them, creating projects, and building businesses have become dependent on corporate decisions.
 
-We started VS Cursor because we want the people who help AI improve to share in what it becomes. For our first release, you can download the weights, read every training example and reproduce the experiment on an ordinary laptop. Keep a copy. Teach a class with it. Ship your own version. If our servers go away, your copy still works.
+In an era of unprecedented technological progress, a person’s right to benefit from its achievements can depend on their country of residence, corporate policies, or the decision of an algorithm.
 
-Training costs money. So does hosting. We believe people can choose to pay for powerful hosted tools while keeping the freedom to run and improve open releases themselves.
+**This is not the future we want to see.**
+
+Artificial intelligence was not born within the walls of a single corporation. It is the result of decades of scientific research, the collective efforts of millions of people, and knowledge accumulated by humanity over generations.
+
+We believe that true technological evolution happens not behind closed corporate doors, but wherever people freely exchange knowledge, experiment, make mistakes, create, and build upon each other’s ideas.
+
+That is why we created **VS Cursor** and released our model on GitHub.
+
+We are not simply providing access to another AI tool. We are sharing the technology itself. You can download the model weights, explore the training examples, experiment, modify the model, and build your own projects on top of it.
+
+Even if our servers cease to exist one day, the technology will remain in your hands.
+
+We understand that developing artificial intelligence requires enormous resources. We are not against the commercialization of technology, but there is a fundamental difference between commercialization and monopolization. People should have the freedom to choose rather than become prisoners of someone else’s technological infrastructure.
+
+We want every student from a small town, every independent developer, every scientist, and every curious mind — regardless of geographical location or financial circumstances — to have the opportunity to become not just a consumer of technology, but an active participant in its evolution.
+
+Today, we are taking our first step. There is still a great deal of work, experimentation, and discovery ahead. And we want to embark on this journey together with the open community.
+
+**While others build walls, we choose to open doors.**
 
 ## Start small. See the whole thing work.
 
