@@ -48,12 +48,12 @@ function listApp() {
     if (Array.isArray(saved)) items = saved.filter(item => typeof item?.text === 'string')
   } catch {}
   function update(save = true) {
-    let count = tasks ? 'Осталось задач — ' + items.filter(item => !item.done).length
-                      : 'Заметок — ' + items.length
+    let count = tasks ? 'Tasks left — ' + items.filter(item => !item.done).length
+                      : 'Notes — ' + items.length
     try {
       if (save) localStorage.setItem(key, JSON.stringify(items))
       else localStorage.getItem(key)
-    } catch { count += ' · Только до закрытия страницы' }
+    } catch { count += ' · Saved for this session only' }
     status.textContent = count
   }
   function draw() {
@@ -72,7 +72,7 @@ function listApp() {
         row.append(label)
       } else row.append(text)
       const remove = document.createElement('button')
-      remove.textContent = 'Удалить'
+      remove.textContent = 'Delete'
       remove.onclick = () => {
         items = items.filter(other => other !== item)
         draw()
@@ -119,7 +119,7 @@ function timer() {
     clearInterval(interval)
     interval = null
     field.disabled = false
-    start.textContent = 'Старт'
+    start.textContent = 'Start'
     status.textContent = message
   }
   function reset() {
@@ -130,7 +130,7 @@ function timer() {
   function tick() {
     remaining = Math.max(0, deadline - Date.now())
     show()
-    if (!remaining) stop('Время вышло!')
+    if (!remaining) stop('Time is up!')
   }
   start.onclick = () => {
     if (interval) {
@@ -138,8 +138,8 @@ function timer() {
       if (remaining) {
         clearInterval(interval)
         interval = null
-        start.textContent = 'Продолжить'
-        status.textContent = 'На паузе'
+        start.textContent = 'Resume'
+        status.textContent = 'Paused'
       }
     } else {
       if (!field.reportValidity()) return
@@ -147,8 +147,8 @@ function timer() {
       field.disabled = true
       deadline = Date.now() + remaining
       interval = setInterval(tick, 100)
-      start.textContent = 'Пауза'
-      status.textContent = 'Идёт отсчёт'
+      start.textContent = 'Pause'
+      status.textContent = 'Running'
     }
   }
   field.oninput = reset
@@ -165,15 +165,15 @@ function calculator() {
   ])
   let value = '0', left = 0, op = '', fresh = true
   function press(key) {
-    if (key === 'C' || value === 'Ошибка') {
+    if (key === 'C' || value === 'Error') {
       value = '0'
       op = ''
       fresh = true
     }
-    if (/^[0-9,]$/.test(key)) {
+    if (/^[0-9.]$/.test(key)) {
       if (fresh) value = '0'
       fresh = false
-      if (key === ',') {
+      if (key === '.') {
         if (!value.includes('.')) value += '.'
       } else if (value.length < 14) value = value === '0' ? key : value + key
     } else if (key === '⌫' && !fresh) {
@@ -181,16 +181,16 @@ function calculator() {
     } else if (operations.has(key) || key === '=') {
       if (op && !fresh) {
         const answer = operations.get(op)(left, Number(value))
-        value = Number.isFinite(answer) ? String(Number(answer.toPrecision(14))) : 'Ошибка'
+        value = Number.isFinite(answer) ? String(Number(answer.toPrecision(14))) : 'Error'
       }
       left = Number(value)
-      op = key === '=' || value === 'Ошибка' ? '' : key
+      op = key === '=' || value === 'Error' ? '' : key
       fresh = true
     }
-    hint.textContent = op ? String(left).replace('.', ',') + ' ' + op : ''
-    display.value = value.replace('.', ',')
+    hint.textContent = op ? String(left) + ' ' + op : ''
+    display.value = value
   }
-  for (const key of 'C ⌫ ÷ 7 8 9 × 4 5 6 − 1 2 3 + 0 , ='.split(' ')) {
+  for (const key of 'C ⌫ ÷ 7 8 9 × 4 5 6 − 1 2 3 + 0 . ='.split(' ')) {
     const button = document.createElement('button')
     button.textContent = key
     if (key === '=') {
@@ -202,8 +202,8 @@ function calculator() {
   }
   document.onkeydown = event => {
     if (event.ctrlKey || event.metaKey || event.altKey) return
-    const key = new Map([['Enter','='],['Backspace','⌫'],['Escape','C'],['.',','],['-','−'],['*','×'],['/','÷']]).get(event.key) ?? event.key
-    if (/^[0-9,+−×÷=⌫C]$/.test(key)) {
+    const key = new Map([['Enter','='],['Backspace','⌫'],['Escape','C'],[',','.'],['-','−'],['*','×'],['/','÷']]).get(event.key) ?? event.key
+    if (/^[0-9.+−×÷=⌫C]$/.test(key)) {
       event.preventDefault()
       press(key)
     }
@@ -211,18 +211,18 @@ function calculator() {
 }
 
 const apps = new Map([
-  ['todo', ['Мои задачи', `<form class="row"><input name="entry" aria-label="Новая задача" placeholder="Новая задача" required maxlength="500"><button class="primary">Добавить</button></form><p role="status"></p><ul></ul>`, listApp]],
-  ['notes', ['Заметки', `<form><textarea name="entry" aria-label="Текст заметки" placeholder="Запишите мысль…" required maxlength="10000"></textarea><button class="primary">Сохранить</button></form><p role="status"></p><ul></ul>`, listApp]],
-  ['counter', ['Счётчик', `<output id="count">0</output><div class="row"><button id="decrease" aria-label="Уменьшить">−</button><button id="reset">Сбросить</button><button class="primary" id="increase" aria-label="Увеличить">+</button></div>`, counter]],
-  ['timer', ['Таймер', `<label>Секунды<input type="number" min="1" max="5999" value="60" required></label><output role="timer">01:00</output><div class="row"><button class="primary" id="start">Старт</button><button id="reset">Сбросить</button></div><p role="status"></p>`, timer]],
-  ['calculator', ['Калькулятор', '<p></p><output id="result">0</output><div id="keys"></div>', calculator]]
+  ['todo', ['My tasks', `<form class="row"><input name="entry" aria-label="New task" placeholder="New task" required maxlength="500"><button class="primary">Add</button></form><p role="status"></p><ul></ul>`, listApp]],
+  ['notes', ['Notes', `<form><textarea name="entry" aria-label="Note text" placeholder="Write a note…" required maxlength="10000"></textarea><button class="primary">Save</button></form><p role="status"></p><ul></ul>`, listApp]],
+  ['counter', ['Counter', `<output id="count">0</output><div class="row"><button id="decrease" aria-label="Decrease">−</button><button id="reset">Reset</button><button class="primary" id="increase" aria-label="Increase">+</button></div>`, counter]],
+  ['timer', ['Timer', `<label>Seconds<input type="number" min="1" max="5999" value="60" required></label><output role="timer">01:00</output><div class="row"><button class="primary" id="start">Start</button><button id="reset">Reset</button></div><p role="status"></p>`, timer]],
+  ['calculator', ['Calculator', '<p></p><output id="result">0</output><div id="keys"></div>', calculator]]
 ])
 
 export function renderApp(kind) {
-  if (!apps.has(kind)) throw new RangeError('Неизвестный тип приложения')
+  if (!apps.has(kind)) throw new RangeError('Unknown app type')
   const [title, body, run] = apps.get(kind)
   return `<!doctype html>
-<html lang="ru"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>${title}</title><style>${styles}</style></head>
 <body><main><h1>${title}</h1>${body}</main>

@@ -1,13 +1,13 @@
 ---
-name: "Пример ошибки / Failed example"
-about: "Неправильный выбор или ошибка приложения / Wrong routing or app bug"
+name: "Failed example"
+about: "Wrong routing or app bug"
 ---
-Версия и браузер / Version and browser
+Version and browser
 
-Синтетический запрос без личных данных / Synthetic prompt without private data
+Synthetic prompt without private data
 
-Что ожидалось / Expected
+Expected
 
-Что получилось / Actual
+Actual
 
-Как повторить / Steps to reproduce
+Steps to reproduce

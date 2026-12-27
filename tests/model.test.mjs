@@ -24,3 +24,11 @@ test('short prompts select the intended examples',()=>{
     assert.match(renderApp(kind),/^<!doctype html>/);
   }
 });
+
+test('all exported app interfaces are in English',()=>{
+  for (const kind of labels) {
+    const html = renderApp(kind);
+    assert.match(html, /<html lang="en">/);
+    assert.doesNotMatch(html, /[\u0400-\u04ff]/);
+  }
+});

@@ -1,11 +1,11 @@
 ---
-name: "Улучшение / Proposal"
-about: "Предложить новый сценарий, тест или модель / Suggest a feature, test or model"
+name: "Proposal"
+about: "Suggest a feature, test or model"
 ---
-Какую проблему решаем / Problem
+Problem
 
-Предлагаемое изменение / Change
+Change
 
-Как проверить результат / How to test
+How to test
 
-Происхождение данных и права / Data provenance and permissions
+Data provenance and permissions

@@ -1,11 +1,4 @@
-# Как помочь / Contributing
-
-1. Попробуйте запрос без личных данных. При неожиданном выборе откройте Issue с запросом, ожидаемым шаблоном, результатом и версией. Не публикуйте секреты и чужой код.
-2. Для нового шаблона предложите сценарий, ограничения и способ проверки. Для исправления модели добавьте отдельный тест на регрессию. Не переносите тестовые запросы в обучение.
-3. Создайте форк, проверьте `node --test tests/*.mjs` и `node evaluate.mjs`, приложите результаты до и после в Pull Request. Изменения весов должны воспроизводиться из открытых данных и кода.
-4. Присылайте только собственные или разрешённые материалы с ясным происхождением под Apache-2.0. Не подключайте к демо внешнюю аналитику, неизвестные скрипты или сетевые API.
-
-## English
+# Contributing to VS Cursor
 
 Try a synthetic prompt and report the expected template, actual result and version in an issue. Keep secrets and personal information out of public reports. Propose a use case and a test for each new template. Never train on the public evaluation split.
 

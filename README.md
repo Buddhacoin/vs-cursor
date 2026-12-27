@@ -1,55 +1,66 @@
-# VS Cursor
+<div align="center">
+  <img src="assets/cursor.svg" alt="VS Cursor" width="104">
+  <h1>VS Cursor</h1>
+  <p><strong>AI you can take with you.</strong></p>
+  <p>Open weights · Local inference · Apache 2.0</p>
+  <p><a href="https://buddhacoin.github.io/vs-cursor/"><b>Try the live demo</b></a> &nbsp; / &nbsp; <a href="https://github.com/Buddhacoin/vs-cursor/releases/download/v0.1.0/model.json">Download weights</a> &nbsp; / &nbsp; <a href="https://vsotah.net/ai/cursor">Explore VSotah</a></p>
+</div>
 
-**Describe an app in Russian or English. Try it in your browser. Download one HTML file.**
+---
 
-[Try the demo](https://buddhacoin.github.io/vs-cursor/) · [Open weights](weights/model.json) · [Report a failure](https://github.com/Buddhacoin/vs-cursor/issues/new/choose) · [Русский](#по-русски)
+## What happens if the service disappears tomorrow?
 
-VS Cursor is an independent VSotah research project. Our first experiment trains a tiny neural classifier from scratch to choose one of five hand-written apps. The templates produce the code. Version 0.1 cannot write arbitrary software or customize features. This public repository is separate from the private VSotah editor and VIS.
+You should still be able to open your project, run the model and build something new.
 
-**Try** “Make a todo list”, “Counter”, “Calculator”, “Timer” or “Notes”. The apps have Russian controls. Inference runs locally. Preview data is temporary. Downloaded lists and notes use browser storage when available. Do not rely on them for important information.
+People invest months learning a tool. They teach with it, build businesses around it and share what they discover. A change in pricing, access or policy can put all that work out of reach overnight.
 
-## Run locally
+We started VS Cursor because we want the people who help AI improve to share in what it becomes. For our first release, you can download the weights, read every training example and reproduce the experiment on an ordinary laptop. Keep a copy. Teach a class with it. Ship your own version. If our servers go away, your copy still works.
 
-Node.js 22+ · No npm install, API key or GPU required.
+Training costs money. So does hosting. We believe people can choose to pay for powerful hosted tools while keeping the freedom to run and improve open releases themselves.
+
+## Start small. See the whole thing work.
+
+Type **“Make a todo list”** in the [playground](https://buddhacoin.github.io/vs-cursor/). Try the result, download a single HTML file and open it offline.
+
+| Tasks | Counter | Calculator | Timer | Notes |
+| :---: | :---: | :---: | :---: | :---: |
+| Make a list | Count clicks | Add and divide | Start a countdown | Save a thought |
+
+**What the model does.** A small neural network trained from scratch reads an English or Russian request and selects one of five hand-written templates. All controls are in English. Version 0.1 cannot write arbitrary code or add custom features.
+
+The demo runs inference in your browser. Preview data is temporary. Downloaded lists and notes use browser storage when available. Keep important information elsewhere.
+
+## Run it yourself
+
+Node.js 22 or later. No package install, API key or GPU required.
 
 ```sh
 git clone https://github.com/Buddhacoin/vs-cursor.git
 cd vs-cursor
 node cli.mjs "Make a todo list" tasks.html
+```
+
+Open `tasks.html` in your browser. The CLI will never overwrite an existing file. To serve the playground locally, run `python3 -m http.server 8000 --bind 127.0.0.1` and open http://127.0.0.1:8000.
+
+## Check our work
+
+| Synthetic evaluation | Correct | Abstained | Wrong selection |
+| --- | ---: | ---: | ---: |
+| 50 supported requests | 48 | 2 | 0 |
+| 20 unsupported requests | — | 14 | 6 |
+
+Those six mistakes matter. A confident answer can be less useful than an honest refusal. These tests measure template selection only. See the [model card](MODEL_CARD.md) for limitations and the [training examples](data/train.json) for provenance.
+
+```sh
 node --test tests/*.mjs
 node evaluate.mjs
 node train.mjs rebuilt.json
 ```
 
-Open tasks.html in your browser. The CLI refuses to overwrite an existing file. To serve the demo locally, run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and visit http://127.0.0.1:8000.
+## Bring us a prompt that breaks it
 
-## Results and limitations
+A single good example can reveal a problem that dozens of passing tests miss. [Share a synthetic example](https://github.com/Buddhacoin/vs-cursor/issues/new/choose) with the expected and actual result. Or [submit a patch](CONTRIBUTING.md) with a test that fails before your change and passes afterward.
 
-| Test | Result |
-| --- | --- |
-| Template choice, 50 supported prompts | 48 correct, 2 abstentions, 0 wrong |
-| Unsupported prompts, 20 examples | 14 abstentions, 6 inappropriate selections |
+Please keep private code, personal data and credentials out of public reports.
 
-These small, synthetic tests measure routing only. A matching template can still miss a requested feature. See the [model card](MODEL_CARD.md) for reproduction and limitations.
-
-## Help build the next version
-
-- Find a prompt outside these five apps that the model should decline.
-- Add an English UI to one downloaded app and test keyboard navigation.
-- Propose a sixth template with a standalone functional test.
-
-[Contribute a test or patch](CONTRIBUTING.md) · [Open a pull request](https://github.com/Buddhacoin/vs-cursor/compare). If this experiment helps you, star the repository to follow its progress.
-
-## По-русски
-
-**[Открыть демо](https://buddhacoin.github.io/vs-cursor/)** · [Скачать веса](https://github.com/Buddhacoin/vs-cursor/releases/latest/download/model.json) · [Предложить улучшение](https://github.com/Buddhacoin/vs-cursor/issues/new/choose)
-
-Введите «Сделай список задач», «Таймер», «Заметки», «Счётчик» или «Калькулятор». Нейросеть выберет один из пяти готовых шаблонов. Проверьте приложение в браузере и скачайте HTML. Предпросмотр временный, а в скачанных списках и заметках данные могут сохраняться в хранилище браузера. Запрос обрабатывается локально.
-
-Долгосрочная цель — собственная модель для разработки приложений. Пока модель распознаёт тип приложения и не пишет произвольный код. На 50 синтетических примерах она 48 раз правильно выбрала шаблон и дважды воздержалась. Из 20 запросов за пределами возможностей отклонила 14, в остальных шести предложила неподходящий шаблон.
-
-Помогите улучшить отказы, добавить новый шаблон или перевести интерфейс приложений. [Как участвовать](CONTRIBUTING.md). Если проект полезен, поставьте звезду на GitHub.
-
-## License
-
-Code, synthetic datasets and weights are released under [Apache-2.0](LICENSE).
+**VS Cursor** is an independent research project from [VSotah](https://vsotah.net/ai/cursor). This repository contains the open experiment. Code, synthetic examples and weights are available under [Apache 2.0](LICENSE).
