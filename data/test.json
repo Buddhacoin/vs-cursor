@@ -1,0 +1,62 @@
+{
+  "todo": [
+    "Хочу перед поездкой добавлять вещи в список и ставить галочку, когда вещь уже в чемодане.",
+    "Сделай планировщик дел на сегодня с возможностью скрывать выполненные задачи.",
+    "Нужен список покупок, где купленные продукты зачёркиваются и их можно разом убрать.",
+    "Собери чек-лист для открытия смены, чтобы было видно, какие пункты ещё остались.",
+    "Хочу заносить домашние задания по одному и отмечать сданные работы.",
+    "Сделай два раздела для поручений, чтобы по нажатию переносить их из ожидающих в готовые.",
+    "Build a moving checklist where I can tick off packed boxes and undo a tick.",
+    "Let me add errands for the weekend and show only the ones I still need to run.",
+    "I need a task list that remembers which chores I finished when I reopen it.",
+    "Make a daily to-do app with editable items and a button to clear completed work."
+  ],
+  "counter": [
+    "Сделай счётчик посетителей зала с кнопками входа и выхода, ниже нуля не опускайся.",
+    "Хочу нажимать на большой круг после каждого отжимания и обнулять результат между подходами.",
+    "Нужно вести счёт очков команды, прибавлять по одному и отменять лишнее нажатие.",
+    "Покажи крупным числом, сколько рядов я уже связала, и дай кнопки плюс и минус.",
+    "Для инвентаризации нужен кликер, который запоминает количество коробок после закрытия.",
+    "Сделай табло для подсчёта кругов на стадионе с возможностью начать с нуля.",
+    "Build a tally counter with a big tap area and a smaller reset button.",
+    "Track the number of seats taken with one button for arrivals and another for departures.",
+    "I want to tap once per bird sighting and correct accidental double taps.",
+    "Show my current rep count in large type and let me reset it for the next set."
+  ],
+  "calculator": [
+    "Нужен карманный калькулятор с четырьмя действиями и кнопкой очистки.",
+    "Сделай форму, где выбираешь арифметическую операцию между двумя числами и получаешь ответ.",
+    "Хочу складывать и вычитать суммы с копейками на экранной клавиатуре.",
+    "Собери мини-приложение для деления и умножения дробных чисел с проверкой делителя.",
+    "Пусть можно будет набрать пример вроде 18 + 7 и увидеть результат после нажатия на равно.",
+    "Сделай обычную считалку с цифрами от нуля до девяти, знаками действий и стиранием последней цифры.",
+    "Build a desktop calculator with a decimal point and a clear key.",
+    "Let me enter two values, pick plus, minus, times or divide, and see the answer.",
+    "I need a number pad for basic arithmetic that warns me if I divide by zero.",
+    "Make a small app that evaluates a typed math expression when I press Enter."
+  ],
+  "timer": [
+    "Сделай кухонный таймер, чтобы выставлять минуты и слышать сигнал в конце.",
+    "Хочу видеть, сколько секунд осталось до конца перерыва, и при необходимости ставить отсчёт на паузу.",
+    "Для заваривания чая нужны кнопки на три и пять минут с обратным отсчётом.",
+    "Запускай двадцатиминутный сеанс чтения и показывай оставшееся время крупными цифрами.",
+    "Нужен таймер для выступления, который меняет цвет за минуту до конца.",
+    "Сделай экран для отдыха между подходами, где можно задать длительность в секундах и перезапустить отсчёт.",
+    "Create a countdown timer that I can pause and resume without losing the remaining time.",
+    "Give me a one-minute game clock that flashes when it reaches zero.",
+    "Let me set minutes and seconds for a baking reminder and restart the same duration.",
+    "Build a focus session screen with a shrinking progress bar and a chime when time runs out."
+  ],
+  "notes": [
+    "Сделай блокнот для коротких идей, где каждую запись можно открыть и дописать.",
+    "Хочу сохранять цитаты отдельными карточками и искать их по слову из текста.",
+    "Нужны заметки с заголовком и основным текстом, которые останутся после перезагрузки.",
+    "Собери личный дневник с датой записи и возможностью исправить старый текст.",
+    "Хочу записывать мысли после встреч и закреплять важные записи наверху.",
+    "Сделай записную книжку для черновиков с автосохранением и удалением ненужных страниц.",
+    "Build a notes app where I can give each entry a title and edit its contents later.",
+    "I want a searchable notebook for snippets of dialogue and story ideas.",
+    "Make a scratchpad that keeps my drafts locally and lets me reopen an older one.",
+    "Create a board of sticky notes with editable text and a delete button on each card."
+  ]
+}
