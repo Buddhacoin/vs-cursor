@@ -6,9 +6,27 @@
   <p><a href="https://buddhacoin.github.io/vs-cursor/"><b>Try the live demo</b></a> &nbsp; / &nbsp; <a href="https://github.com/Buddhacoin/vs-cursor/releases/download/v0.1.0/model.json">Download weights</a> &nbsp; / &nbsp; <a href="https://vsotah.net/ai/cursor">Explore VSotah</a></p>
 </div>
 
+## Teach VS Cursor by building in Twittli
+
+**Can your pet pick the next block before you do?** Build a riverside path with alternating wood and stone. Once your pet catches on, switch to brick. Watch how many guesses it takes to break the old habit.
+
+[![Twittli gameplay in River Valley](assets/twittli.png)](https://twittli.com/)
+
+**[Play Twittli](https://twittli.com/)** · [Explore the game client](https://github.com/Buddhacoin/twittli) · [Read the trainer](src/dialogue.mjs) · [Reproduce the experiment](tests/builder.test.mjs)
+
+1. Sign in, open **Menu → Pet → Train VS Cursor** and select **Start training**.
+2. Place blocks by hand. The first sets the context. After that, each accepted placement tests the previous guess before updating the weights.
+3. Check your score under **Pet**, try the predicted material or change the pattern. Pause or reset whenever you like.
+
+**По-русски** — откройте [игру](https://twittli.com/?lang=ru) и выберите **Меню → Питомец → Обучение VS Cursor → Включить обучение**. Попробуйте научить питомца чередовать дерево и камень. Сколько раз он угадает следующий блок из десяти?
+
+The shared world runs a small personal experiment. Six materials use six digit tokens from the same Seed checkpoint as the browser chat. The server updates a private copy of 384 output weights per player using the last material as context. Automatic copies are excluded. Your weights and score stay on the game server until you reset them. This trains material prediction only. The public chat checkpoint stays unchanged.
+
+## Browser lab
+
 **[Chat with VS Cursor in your browser](https://buddhacoin.github.io/vs-cursor/?chat=1)** · [Вырастить Следопыта](https://buddhacoin.github.io/vs-cursor/?game=1)
 
-The browser lab runs [Seed 0.5b](weights/seed/) on-device using the shared VS Chat composer, bubbles and local history. It answers a narrow set of location questions, for example “Анна в парке. Иван в саду. Где Иван?”. Each game starts from the published checkpoint. Three verified lessons update 7,936 attention and output weights locally. The same ten other tasks measure performance before and after. Training can reduce accuracy. Challenge links include only a scenario number and self-reported score. No private chat data or model updates are uploaded. The original model.json download above is the separate app router.
+The browser chat uses the [Seed dialogue checkpoint](weights/seed/dialogue.safetensors) for short exchanges and addition. The separate Следопыт game uses a [reading checkpoint](weights/seed/reading.safetensors) for location questions. Each game starts from the published checkpoint. Three verified lessons update 7,936 attention and output weights locally. The same ten other tasks measure performance before and after. Training can reduce accuracy. Challenge links include only a scenario number and self-reported score. No private chat data or model updates are uploaded. The original model.json download above is the separate app router.
 
 **[Help improve VS Lite](community/)** · Review multilingual examples, contribute a correction or test a local assistant. The open weights linked above belong to the five-template router.
 
