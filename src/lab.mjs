@@ -1,7 +1,9 @@
+import {dialogue} from './dialogue.mjs';
+let runtime;
 import {skyline} from './skyline.mjs';
 import {seed} from './seed.mjs';
 import {city,verified} from './city.mjs';
-import * as chat from './vschat.js';
+import * as chat from './vschat.js?v=seed1';
 const $=s=>document.querySelector(s), view=$('#active'), logo='assets/cursor.svg';
 const paths={chat:'M4 16a9 9 0 1 1 4 4l-6 2z',code:'M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18',edit:'M15 4l4 4M3 21l5-1L22 6l-4-4L4 16z',book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',compass:'M12 2a10 10 0 1 0 .1 0M16 8l-3 6-5 2 3-6z',play:'M6 4v16l13-8z',menu:'M2 7h20M2 15h13',down:'M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6',git:'M5 4v13q0 4 5 4h3q5 0 5-4v-3M5 4l5 4h5l4-4v8q0 4-6 4H9q-5 0-5-4z'};
 document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[b.dataset.icon]+'"/></svg>'));
@@ -29,56 +31,42 @@ async function open(mode,h){
  if(mode==='home')return;
  view.textContent='Загружаем Seed…';
  try{
+ if(mode==='chat'){
+   runtime??=fetch('./weights/seed/dialogue.safetensors').then(r=>{
+     if(!r.ok)throw Error('Seed unavailable');
+     return r.arrayBuffer();
+   }).then(dialogue);
+   const reply=await runtime;
+   if(ticket===generation)conversation(reply,h);
+   return;
+ }
  files??=Promise.all(['reading.safetensors','vocab.json'].map(async f=>{
    const r=await fetch('./weights/seed/'+f);if(!r.ok)throw Error('weights');
    return f.endsWith('json')?r.json():r.arrayBuffer();
  }));
  const data=await files;if(ticket!==generation)return;
  const model=seed(...data);
- if(mode==='chat')conversation(model,h);else game(model);
- }catch(e){console.error(e);files=null;if(ticket===generation)view.textContent='Не удалось запустить Seed. Обновите страницу.'}
+ game(model);
+ }catch(e){console.error(e);runtime=files=null;if(ticket===generation)view.textContent='Не удалось запустить Seed. Обновите страницу.'}
 }
 for(const mode of ['home','chat','game'])document.querySelectorAll('[data-'+mode+']').forEach(b=>b.onclick=()=>open(mode));
 $('[data-code]').onclick=()=>location.assign('playground.html');
 function conversation(model,h){
  const id=h?.id||crypto.randomUUID();let list=h?.messages.slice()||[],editAt=null;
- try{model.restore(JSON.parse(localStorage.getItem('seed05:head')))}catch{}
- view.innerHTML='<div class="row"><b>Seed 0.5b</b><button id="reset">Сбросить уроки</button><button id="forget">Удалить чат</button></div><div id="log"></div><div id="teach"></div><div id="helper">Я ищу людей по коротким сообщениям. До четырёх фактов и вопрос. <button id="example">Вставить пример</button></div><div id="entry"></div>';
+ view.innerHTML='<div class="row"><b>Seed · эксперимент</b><button id="forget">Удалить чат</button></div><div id="log"></div><div id="entry"></div>';
  const thread=chat.messages($('#log'));
  function render(){
-  const q=list.at(-2)?.context, label=q&&verified(q), box=$('#teach');
-  box.replaceChildren();
-  if(label){
-   const b=document.createElement('button');
-   b.textContent='Дать урок · '+label;
-   b.onclick=()=>{
-    model.teach(q,label);
-    try{
-     localStorage.setItem('seed05:head',JSON.stringify(model.weights()));
-     box.textContent='Урок сохранён на устройстве. Новый ответ — '+model.reply(q);
-     $('#reset').textContent='Сбросить уроки';
-    }catch{box.textContent='Урок действует до закрытия чата.'}
-   };
-   box.append(b);
-  }
-  thread.render(list,i=>{editAt=i;entry.edit(list[i].text)},i=>entry.edit((list[i-1]?.text||'').split('?')[0].replace(/Где [^.?]+$/i,'')+' '));
+  thread.render(list,i=>{editAt=i;entry.edit(list[i].text)},i=>entry.edit(list[i].text+' '));
   requestAnimationFrame(()=>{const l=$('#log');if(l)l.scrollTop=l.scrollHeight});
  }
  const entry=chat.compose($('#entry'),text=>{
    if(editAt!==null){list=list.slice(0,editAt);editAt=null}
    const time=Date.now(), t=performance.now();
-   let q=text;
-   if(!q.includes('.')&&list.length){
-     const prev=list.at(-2)?.context||'';
-     if(prev.includes('.'))q=prev.slice(0,prev.lastIndexOf('.')+1)+' '+text;
-   }
-   const answer=/^(где |where )/i.test(q.split('.').at(-1).trim())&&q.endsWith('?')?model.reply(q):null;
-   list.push({id:crypto.randomUUID(),mine:true,time,text,context:q},{id:crypto.randomUUID(),time,text:answer||'Попробуйте «Анна в парке. Иван в саду. Где Иван?». Пока доступны короткие задачи на местоположение.',label:answer?'Seed · '+Math.ceil(performance.now()-t)+' мс':'Подсказка'});
+   const answer=model(text);
+   list.push({id:crypto.randomUUID(),mine:true,time,text},{id:crypto.randomUUID(),time,text:answer||'Seed пока не смогла уверенно ответить.',label:answer?'Seed · '+Math.ceil(performance.now()-t)+' мс':'Статус'});
    chat.saveAiChat({id,modelId:'cursor',title:chat.makeChatTitle(list[0].text),messages:list});
    history();render();
  });
- $('#example').onclick=()=>entry.edit('Анна в парке. Иван в саду. Где Иван?');
- $('#reset').onclick=()=>{model.reset();localStorage.removeItem('seed05:head');render();$('#reset').textContent='Исходные веса'};
  $('#forget').onclick=()=>{if(confirm('Удалить эту переписку на устройстве?')){chat.saveAiChats(chat.readAiChats().filter(c=>c.id!==id));history();open('chat')}};
  cleanup=()=>{entry.destroy();thread.destroy()};render();
 }

@@ -11,3 +11,7 @@
 **SHA-256** `a56f2d146c474e740e0f5f3090501e11eb5b17a8fe555f2de2c3c65eb4af94b1`
 
 **License.** Apache-2.0 for weights, code and synthetic data.
+
+## Seed dialogue preview
+
+The chat loads weights/seed/dialogue.safetensors, a separate 105,728-parameter byte transformer trained from random initialization on samples of [Wikimedia Wikipedia](https://huggingface.co/datasets/wikimedia/wikipedia), arithmetic, and 47 short conversational examples. Source attribution and article links are in weights/seed/sources.json. The dataset has its own sharing and attribution terms. See [CC BY-SA](https://creativecommons.org/licenses/by-sa/3.0/). The chat performs local greedy inference. It supports a few greetings and two- or three-digit addition, with limited context, frequent errors and no general reasoning. Low confidence may produce a UI status. The Scout exercise remains a separate experiment.
