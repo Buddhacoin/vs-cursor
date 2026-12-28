@@ -1,0 +1,30 @@
+# VS Lite community lab
+
+This directory contains original synthetic examples drafted with AI assistance under Apache 2.0. The assistant runs on Qwen3 1.7B. The five-template classifier in the parent directory has separate weights, data and tests.
+
+## How to help
+
+1. Submit an invented question and a checked answer through [an issue](https://github.com/Buddhacoin/vs-cursor/issues/new?template=assistant.md) or a pull request. Include language, source, permission and a way to verify the answer. Native speakers can review the initial translations. Never submit conversations, credentials or other personal data.
+2. Keep training pairs in [train.jsonl](train.jsonl). Each line uses the single-turn subset of [Mistral Instruct](https://github.com/mistralai/mistral-finetune) with user and assistant messages, at most 600 and 1200 UTF-16 units. Run `node --test tests/*.mjs` from the repository root. In a separate Python environment install `mistral-common==1.13.1` and run `python community/validate.py` for the upstream schema check.
+3. Reserve [exam.jsonl](exam.jsonl) for regression testing. Do not copy it into training or use it for model selection. Use fresh private holdouts for release decisions.
+4. A maintainer can open a reviewed training file in the owner-only VIS teacher and approve individual pairs. There is no automatic ingestion, training or deployment.
+
+## Compare local models
+
+Start your own llama.cpp server with a chat template and reasoning disabled. Set its alias to local or pass the actual alias as the second argument. Run from the repository root with Node 22 or later.
+
+```sh
+node community/evaluate.mjs 8080 local < community/exam.jsonl
+```
+
+The runner accepts a loopback port or absolute Unix socket path. It sends one question at a time without the reference answer. It reports elapsed time and exact matches after Unicode normalization, case folding, trimming and removal of one final full stop or exclamation mark. Record the model revision, quantization, template, hardware and settings. This tiny public check covers six short tasks and cannot rank general intelligence.
+
+## Volunteer adapter experiments
+
+On your own Apple Silicon machine with sufficient memory and MLX LM installed, a minimal smoke run from the project root is
+
+```sh
+python -m mlx_lm.lora --model Qwen/Qwen3-1.7B --train --data community --mask-prompt --batch-size 1 --iters 4 --num-layers 2 --adapter-path ./local-adapter
+```
+
+This downloads the base model if missing. Use the original training checkpoint, never a deployed GGUF. See [MLX LM LoRA](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/LORA.md) for configuration. Sixteen seed pairs are insufficient for a production fine-tune. For real runs use a larger reviewed set and independent validation. Compare the same baseline with and without the adapter. Report recipe, versions, license, checksums, regressions and resource use in an issue. Keep artifacts local. No pull request can install code or weights on the service.

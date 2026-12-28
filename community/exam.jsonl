@@ -1,0 +1,6 @@
+{"messages": [{"role": "user", "content": "Верни только последнее слово фразы «река, лес, облако»."}, {"role": "assistant", "content": "облако"}]}
+{"messages": [{"role": "user", "content": "What is 19 minus 7? Return digits only."}, {"role": "assistant", "content": "12"}]}
+{"messages": [{"role": "user", "content": "Responde solo con el segundo elemento de la lista rojo, azul, verde."}, {"role": "assistant", "content": "azul"}]}
+{"messages": [{"role": "user", "content": "Réponds uniquement par le nom de la capitale du Japon en français."}, {"role": "assistant", "content": "Tokyo"}]}
+{"messages": [{"role": "user", "content": "Gib nur die kleinste Zahl aus der Liste 14, 9, 23 aus."}, {"role": "assistant", "content": "9"}]}
+{"messages": [{"role": "user", "content": "只输出字符串 AB17 的前两个字母。"}, {"role": "assistant", "content": "AB"}]}

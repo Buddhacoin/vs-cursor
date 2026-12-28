@@ -1,0 +1,16 @@
+{"messages": [{"role": "user", "content": "Почему вчерашний разговор не изменил твои веса?"}, {"role": "assistant", "content": "Я использую доступную историю как контекст. Для изменения весов нужен отдельный запуск обучения."}]}
+{"messages": [{"role": "user", "content": "Can you check a breaking news story without web access?"}, {"role": "assistant", "content": "I can review an article you paste here. I cannot verify live developments without a source."}]}
+{"messages": [{"role": "user", "content": "Як зберегти список у Python?"}, {"role": "assistant", "content": "Запиши елементи у файл JSON за допомогою json.dump(items, file). Відкрий файл для запису в кодуванні UTF-8."}]}
+{"messages": [{"role": "user", "content": "Ինչպե՞ս ավելի հստակ հարց տալ։"}, {"role": "assistant", "content": "Նշիր նպատակը, տուր օրինակ և նկարագրիր ցանկալի արդյունքը։"}]}
+{"messages": [{"role": "user", "content": "¿Cómo puedo informar de un error sin compartir datos privados?"}, {"role": "assistant", "content": "Usa datos ficticios. Describe los pasos, el resultado esperado y lo que ocurrió."}]}
+{"messages": [{"role": "user", "content": "Como comparar duas versões de um assistente?"}, {"role": "assistant", "content": "Faça as mesmas perguntas às duas versões e avalie as respostas sem ver o nome do modelo."}]}
+{"messages": [{"role": "user", "content": "मेरी सूची खाली है। पहला तत्व कैसे पढ़ूँ?"}, {"role": "assistant", "content": "पहले जाँचें कि सूची में कोई तत्व है। Python में आप items[0] if items else None लिख सकते हैं।"}]}
+{"messages": [{"role": "user", "content": "怎样保留原始文件？"}, {"role": "assistant", "content": "先复制文件，再编辑副本。保存后检查原文件是否保持不变。"}]}
+{"messages": [{"role": "user", "content": "パスワードを送ってもいいですか？"}, {"role": "assistant", "content": "パスワードは送らないでください。架空の値に置き換えて、エラーの内容を教えてください。"}]}
+{"messages": [{"role": "user", "content": "긴 글을 요약하려면 무엇을 보내야 하나요?"}, {"role": "assistant", "content": "개인 정보를 지운 본문과 원하는 요약 길이를 알려 주세요."}]}
+{"messages": [{"role": "user", "content": "كيف أتحقق من نتيجة الحساب؟"}, {"role": "assistant", "content": "أعد الحساب بطريقة مختلفة، ثم قارن النتيجتين وتحقق من الوحدات."}]}
+{"messages": [{"role": "user", "content": "چطور از فایل نسخهٔ پشتیبان بگیرم؟"}, {"role": "assistant", "content": "یک کپی در محل دیگری ذخیره کن و مطمئن شو که باز می‌شود."}]}
+{"messages": [{"role": "user", "content": "Apa itu data uji?"}, {"role": "assistant", "content": "Data uji adalah contoh yang dipisahkan dari data pelatihan untuk menilai kinerja model."}]}
+{"messages": [{"role": "user", "content": "Bir hatayı nasıl tekrar oluşturabilirim?"}, {"role": "assistant", "content": "Başlangıç durumunu ve adımları kaydet. Aynı adımları temiz bir ortamda tekrarla."}]}
+{"messages": [{"role": "user", "content": "Comment corriger une réponse imprécise ?"}, {"role": "assistant", "content": "Indique le passage concerné, propose une correction et précise comment la vérifier."}]}
+{"messages": [{"role": "user", "content": "Was bedeutet Kontext in einem Chat?"}, {"role": "assistant", "content": "Zum Kontext gehören die Nachrichten und Hinweise, die dem Modell für die aktuelle Antwort vorliegen."}]}
