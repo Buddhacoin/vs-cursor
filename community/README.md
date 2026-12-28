@@ -5,7 +5,7 @@ This directory contains original synthetic examples drafted with AI assistance u
 ## How to help
 
 1. Submit an invented question and a checked answer through [an issue](https://github.com/Buddhacoin/vs-cursor/issues/new?template=assistant.md) or a pull request. Include language, source, permission and a way to verify the answer. Native speakers can review the initial translations. Never submit conversations, credentials or other personal data.
-2. Keep training pairs in [train.jsonl](train.jsonl). Each line uses the single-turn subset of [Mistral Instruct](https://github.com/mistralai/mistral-finetune) with user and assistant messages, at most 600 and 1200 UTF-16 units. Run `node --test tests/*.mjs` from the repository root. In a separate Python environment install `mistral-common==1.13.1` and run `python community/validate.py` for the upstream schema check.
+2. Keep training pairs in [train.jsonl](train.jsonl). Each line uses the single-turn subset of [Mistral Instruct](https://github.com/mistralai/mistral-finetune) with user and assistant messages, at most 600 and 1200 UTF-16 units. Run `node --test tests/*.mjs` from the repository root. In a separate Python environment install with `python -m pip install -r community/requirements.txt` and run `python community/validate.py` for the upstream schema check.
 3. Reserve [exam.jsonl](exam.jsonl) for regression testing. Do not copy it into training or use it for model selection. Use fresh private holdouts for release decisions.
 4. A maintainer can open a reviewed training file in the owner-only VIS teacher and approve individual pairs. There is no automatic ingestion, training or deployment.
 
@@ -28,3 +28,9 @@ python -m mlx_lm.lora --model Qwen/Qwen3-1.7B --train --data community --mask-pr
 ```
 
 This downloads the base model if missing. Use the original training checkpoint, never a deployed GGUF. See [MLX LM LoRA](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/LORA.md) for configuration. Sixteen seed pairs are insufficient for a production fine-tune. For real runs use a larger reviewed set and independent validation. Compare the same baseline with and without the adapter. Report recipe, versions, license, checksums, regressions and resource use in an issue. Keep artifacts local. No pull request can install code or weights on the service.
+
+## Python examples
+
+The six exercise fixtures in [exercism](exercism/) come from [Exercism problem specifications](https://github.com/exercism/problem-specifications/tree/b16732a05e6796c6873c302e6df2a56d5fab140c/exercises) under the included MIT license. The Python solutions and mistake explanations are original. Eight functions must pass 67 canonical cases before the dataset check succeeds. For Hamming distance the checker accepts any ValueError for unequal lengths because the upstream cases provide alternative messages.
+
+Install with `python -m pip install -r community/requirements.txt` and run `python community/validate.py`. CI checks the Mistral request schema and compares [coding.jsonl](coding.jsonl) with the tested functions. Only data is read from the fixtures. For a combined practice set, concatenate train.jsonl and coding.jsonl into a separate training directory as train.jsonl. Keep exam.jsonl outside that directory. Passing the reference tests does not measure a model's ability to solve these tasks.

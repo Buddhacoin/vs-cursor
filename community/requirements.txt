@@ -1,0 +1,2 @@
+mistral-common==1.13.1
+regex==2026.12.31
