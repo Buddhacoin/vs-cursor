@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Школа Seed · VSotah</title>
+<title>Школа Twittli · VSotah</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f8f6;color:#191918;font:16px/1.45 system-ui,sans-serif}
 main{width:min(580px,94%);margin:4vh auto}header,section,nav{display:flex;align-items:center;gap:12px}
@@ -17,10 +17,10 @@ button:enabled:hover{background:#eeefed}button:disabled{opacity:1;cursor:default
 #next,a{width:100%;background:#191918;color:white;margin-top:12px}#next:hover,a:hover{background:#353534}
 [hidden]{display:none}footer{margin:16px 10px;color:#555;font-size:14px}#note{font-size:15px}
 </style>
-<main><header><img src="../assets/cursor.svg" alt=""><b>Школа Seed</b><small><a style="margin:0;padding:9px 14px" href="../?chat=1">VS Chat ↗</a></small></header>
+<main><header><img src="../assets/cursor.svg" alt=""><b>Школа Twittli</b><small><a style="margin:0;padding:9px 14px" href="../?chat=1">VS Chat ↗</a></small></header>
 <article><nav><span id="step"></span><span id="score"></span></nav><progress max="5" value="0"></progress>
 <p id="story"></p><h1 id="question">Загружаем задания…</h1>
-<section><img src="../assets/cursor.svg" alt=""><div><small>Ответ Seed 0.5b</small><br><b id="guess"></b></div></section>
+<section><img src="../assets/cursor.svg" alt=""><div><small>Ответ Twittli</small><br><b id="guess"></b></div></section>
 <b id="label">Какой ответ верный?</b><div id="options"></div>
 <div role="status" id="note"></div>
 <a id="share" target="_blank" rel="noopener noreferrer" hidden>Открыть черновик на GitHub ↗</a>
@@ -60,7 +60,7 @@ function show(){
     if(fixes.length){
       const code='seed05b:'+fixes.join(',');
       review(cards,code);
-      share.href='https://github.com/Buddhacoin/vs-cursor/issues/new?'+new URLSearchParams({title:'Seed 0.5b · Проверка ответов',body:code});
+      share.href='https://github.com/Buddhacoin/vs-cursor/issues/new?'+new URLSearchParams({title:'Twittli · Проверка ответов',body:code});
       share.hidden=false;
       $('#note').textContent+=' В черновике только коды заданий и ответов. После публикации запись и имя профиля будут видны всем. Примеры проходят проверку до обучения.';
     }
@@ -79,7 +79,7 @@ function show(){
       for(const item of options.children){item.disabled=true;if(item.textContent===card.expected)item.className='yes'}
       const ok=text===card.expected, error=card.prediction!==card.expected;
       if(ok){points++;if(error)fixes.push(id+'-'+i)}else b.className='no';
-      $('#note').textContent=ok?(error?'Верно! Ты заметил ошибку Seed.':'Верно! Seed тоже справилась.'):'Правильный ответ — '+card.expected;
+      $('#note').textContent=ok?(error?'Верно! Ты заметил ошибку Twittli.':'Верно! Twittli тоже справилась.'):'Правильный ответ — '+card.expected;
       $('#score').textContent=points+' / 5 верно';$('progress').value=index+1;
       next.textContent=index===4?'Итоги':'Дальше →';next.hidden=false;
     };

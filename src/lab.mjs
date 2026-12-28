@@ -3,7 +3,7 @@ let runtime;
 import {skyline} from './skyline.mjs';
 import {seed} from './seed.mjs';
 import {city,verified} from './city.mjs';
-import * as chat from './vschat.js?v=seed1';
+import * as chat from './vschat.js?v=twittli1';
 const $=s=>document.querySelector(s), view=$('#active'), logo='assets/cursor.svg';
 const paths={chat:'M4 16a9 9 0 1 1 4 4l-6 2z',code:'M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18',edit:'M15 4l4 4M3 21l5-1L22 6l-4-4L4 16z',book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',compass:'M12 2a10 10 0 1 0 .1 0M16 8l-3 6-5 2 3-6z',play:'M6 4v16l13-8z',menu:'M2 7h20M2 15h13',down:'M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6',git:'M5 4v13q0 4 5 4h3q5 0 5-4v-3M5 4l5 4h5l4-4v8q0 4-6 4H9q-5 0-5-4z'};
 document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[b.dataset.icon]+'"/></svg>'));
@@ -29,11 +29,11 @@ async function open(mode,h){
  $('.back').textContent=mode==='home'?'←　К чату':'←　Назад';
  $('.back').onclick=()=>open(mode==='home'?'chat':'home');
  if(mode==='home')return;
- view.textContent='Загружаем Seed…';
+ view.textContent='Загружаем Twittli…';
  try{
  if(mode==='chat'){
    runtime??=fetch('./weights/seed/dialogue.safetensors').then(r=>{
-     if(!r.ok)throw Error('Seed unavailable');
+     if(!r.ok)throw Error('Twittli unavailable');
      return r.arrayBuffer();
    }).then(dialogue);
    const reply=await runtime;
@@ -47,13 +47,13 @@ async function open(mode,h){
  const data=await files;if(ticket!==generation)return;
  const model=seed(...data);
  game(model);
- }catch(e){console.error(e);runtime=files=null;if(ticket===generation)view.textContent='Не удалось запустить Seed. Обновите страницу.'}
+ }catch(e){console.error(e);runtime=files=null;if(ticket===generation)view.textContent='Не удалось запустить Twittli. Обновите страницу.'}
 }
 for(const mode of ['home','chat','game'])document.querySelectorAll('[data-'+mode+']').forEach(b=>b.onclick=()=>open(mode));
 $('[data-code]').onclick=()=>location.assign('playground.html');
 function conversation(model,h){
  const id=h?.id||crypto.randomUUID();let list=h?.messages.slice()||[],editAt=null;
- view.innerHTML='<div class="row"><b>Seed · эксперимент</b><button id="forget">Удалить чат</button></div><div id="log"></div><div id="entry"></div>';
+ view.innerHTML='<div class="row"><b>Twittli · эксперимент</b><button id="forget">Удалить чат</button></div><div id="log"></div><div id="entry"></div>';
  const thread=chat.messages($('#log'));
  function render(){
   thread.render(list,i=>{editAt=i;entry.edit(list[i].text)},i=>entry.edit(list[i].text+' '));
@@ -63,7 +63,7 @@ function conversation(model,h){
    if(editAt!==null){list=list.slice(0,editAt);editAt=null}
    const time=Date.now(), t=performance.now();
    const answer=model(text);
-   list.push({id:crypto.randomUUID(),mine:true,time,text},{id:crypto.randomUUID(),time,text:answer||'Seed пока не смогла уверенно ответить.',label:answer?'Seed · '+Math.ceil(performance.now()-t)+' мс':'Статус'});
+   list.push({id:crypto.randomUUID(),mine:true,time,text},{id:crypto.randomUUID(),time,text:answer||'Twittli пока не смогла уверенно ответить.',label:answer?'Twittli · '+Math.ceil(performance.now()-t)+' мс':'Статус'});
    chat.saveAiChat({id,modelId:'cursor',title:chat.makeChatTitle(list[0].text),messages:list});
    history();render();
  });
@@ -78,7 +78,7 @@ function game(model){
  const before=score(baseline);let turn=0,correct=0;
  function lesson(){
   const item=selected[turn]?alternate[turn]:cases[turn],prediction=model.reply(item.q);
-  view.innerHTML='<div class="map"><small>ДЕЛО №'+day+'　 /　 УРОК '+(turn+1)+' ИЗ 3</small><h1>Следопыт</h1><progress value="'+turn+'" max="3"></progress></div><article class="card"><div class="trail"><span>◉　Разведка</span><span>◆　Следы</span><span>⚑　Поиск</span></div><b>'+item.q+'</b><p class="row"><img src="'+logo+'" alt=""> Seed считает, что ответ — '+prediction+'</p><div class="choose"><strong>Где человек сейчас?</strong><button id="swap">Сменить задание ⇄</button></div><div id="options"></div><div id="result" role="status"></div></article>';
+  view.innerHTML='<div class="map"><small>ДЕЛО №'+day+'　 /　 УРОК '+(turn+1)+' ИЗ 3</small><h1>Следопыт</h1><progress value="'+turn+'" max="3"></progress></div><article class="card"><div class="trail"><span>◉　Разведка</span><span>◆　Следы</span><span>⚑　Поиск</span></div><b>'+item.q+'</b><p class="row"><img src="'+logo+'" alt=""> Twittli считает, что ответ — '+prediction+'</p><div class="choose"><strong>Где человек сейчас?</strong><button id="swap">Сменить задание ⇄</button></div><div id="options"></div><div id="result" role="status"></div></article>';
   $('.map h1').insertAdjacentHTML('afterend',skyline(day,turn));
   document.querySelectorAll('.trail span').forEach((el,i)=>el.classList.toggle('filled',i<=turn));
   $('#swap').onclick=()=>{selected[turn]=!selected[turn];lesson()};
@@ -101,7 +101,7 @@ function game(model){
  }
  function finish(){
   const predictions=predict(),after=score(predictions);
-  view.innerHTML='<div class="map"><small>ДЕЛО №'+day+'　 /　 ИТОГИ</small><h1>'+before+' → '+after+' из 10</h1></div><article class="card"><div class="trail"><span>◉　Разведка</span><span>◆　Следы</span><span>⚑　Поиск</span></div><b>'+(after>before?'Получен компас Следопыта':after<before?'Результат снизился':'Результат не изменился')+'</b><p>С первого раза вы решили '+correct+' из 3. Seed проверена на десяти других историях до и после уроков. Каждый раунд начинается с исходных весов.</p><div class="row"><button class="primary" id="share">Бросить вызов</button><button id="postcard">Открытка ↓</button><button id="save">Применить в чате</button><button id="retry">Сначала</button></div><p id="status"></p><details><summary>Разобрать 10 историй</summary><div id="report"></div></details></article>';
+  view.innerHTML='<div class="map"><small>ДЕЛО №'+day+'　 /　 ИТОГИ</small><h1>'+before+' → '+after+' из 10</h1></div><article class="card"><div class="trail"><span>◉　Разведка</span><span>◆　Следы</span><span>⚑　Поиск</span></div><b>'+(after>before?'Получен компас Следопыта':after<before?'Результат снизился':'Результат не изменился')+'</b><p>С первого раза вы решили '+correct+' из 3. Twittli проверена на десяти других историях до и после уроков. Каждый раунд начинается с исходных весов.</p><div class="row"><button class="primary" id="share">Бросить вызов</button><button id="postcard">Открытка ↓</button><button id="save">Применить в чате</button><button id="retry">Сначала</button></div><p id="status"></p><details><summary>Разобрать 10 историй</summary><div id="report"></div></details></article>';
   view.querySelector('.trail').remove();
   const hits=predictions.map((p,i)=>p===exam[i].answer);
   $('.map').insertAdjacentHTML('beforeend','<div class="stamp">'+skyline(day,3,hits)+'<b><span>VS Cursor · Следопыт</span><span>№ '+day+' · '+after+'/10</span></b></div>');
@@ -123,7 +123,7 @@ function game(model){
     ctx.drawImage(img,40,40,1280,560);ctx.fillStyle='#252422';ctx.font='bold 54px Georgia';
     ctx.fillText('Следопыт №'+day+'   ·   '+before+' → '+after+' из 10',40,675);
     ctx.font='30px sans-serif';ctx.fillText('Сможешь лучше?   buddhacoin.github.io/vs-cursor/?day='+day+'&score='+after,40,735);
-    const link=document.createElement('a');link.download='Seed-'+day+'.png';link.href=canvas.toDataURL();link.click();
+    const link=document.createElement('a');link.download='Twittli-'+day+'.png';link.href=canvas.toDataURL();link.click();
   };
   $('#share').onclick=async()=>{
    const url=location.origin+location.pathname+'?day='+day+'&score='+after;

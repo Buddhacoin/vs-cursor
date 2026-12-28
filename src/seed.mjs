@@ -1,4 +1,4 @@
-// Seed 0.5b. Single-example CPU inference, with cached causal attention.
+// Twittli. Single-example CPU inference, with cached causal attention.
 const sum=(a,b)=>a.map((v,i)=>v+b[i]);
 const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
 function softmax(x){

@@ -1,4 +1,4 @@
-// Seed dialogue. Single-example CPU inference, with cached causal attention.
+// Twittli dialogue. Single-example CPU inference, with cached causal attention.
 const sum=(a,b)=>a.map((v,i)=>v+b[i]);
 const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
 function softmax(x){
@@ -68,7 +68,7 @@ export function dialogue(buffer,building=false){
     }
     const value=new TextDecoder().decode(Uint8Array.from(out));
     if(pair)return /^\d+$/.test(value)?reverse(value).replace(/^0+(?=\d)/,''):null;
-    return value&&!/[\u0000-\u001f�]/.test(value)?value:null;
+    return value&&!/[\u0000-\u001f�]/.test(value)?value.replace(/\bSeed\b/g,'Twittli'):null;
   };
 }
 
