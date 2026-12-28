@@ -6,6 +6,10 @@
   <p><a href="https://buddhacoin.github.io/vs-cursor/"><b>Try the live demo</b></a> &nbsp; / &nbsp; <a href="https://github.com/Buddhacoin/vs-cursor/releases/download/v0.1.0/model.json">Download weights</a> &nbsp; / &nbsp; <a href="https://vsotah.net/ai/cursor">Explore VSotah</a></p>
 </div>
 
+**[Chat with VS Cursor in your browser](https://vsotah.net/ai?model=cursor)** · [Проверить ответы Seed](https://buddhacoin.github.io/vs-cursor/community/play.html)
+
+VS Chat opens on VSotah with VS Lite selected. No desktop installation is required. The separate Russian practice round uses recorded Seed 0.5b answers. Playing requires no sign-in. Only an explicit GitHub submission publishes a review request. Never paste private conversations into public issues.
+
 **[Help improve VS Lite](community/)** · Review multilingual examples, contribute a correction or test a local assistant. The open weights linked above belong to the five-template router.
 
 ---

@@ -10,7 +10,7 @@ header,main{max-width:1180px;padding:24px;margin:auto}header,nav,footer{display:
 header{border-bottom:1px solid #dfe4ed}a{color:#2449b5;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
 header b{font-size:20px;letter-spacing:-.7px}header b{display:flex;gap:10px;align-items:center}header img{width:38px}main{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding-top:6vh}
 section{min-width:0}small{font:600 12px monospace;letter-spacing:1px;color:#3656b8}
-h1{font-size:clamp(36px,4.4vw,60px);letter-spacing:-.055em;line-height:1.04;margin:18px 0}
+#title{font-size:clamp(36px,4.4vw,60px);letter-spacing:-.055em;line-height:1.04;margin:18px 0}
 p,footer{color:#51617b}textarea,button{font:inherit;border:1px solid #ccd5e5;border-radius:12px;background:white;color:inherit;padding:12px}
 textarea{display:block;width:100%;margin:24px 0 10px;resize:vertical;font-size:18px}
 button{cursor:pointer;padding:7px 12px;font-size:14px}button:hover{border-color:#375af0}
@@ -20,10 +20,28 @@ button:disabled{opacity:.5}#status{min-height:44px;font-size:14px}
 aside{background:white;border:1px solid #dce3f2;border-radius:22px;overflow:hidden;box-shadow:0 12px 40px #1939680a}
 footer{padding:18px 22px;font-size:14px}iframe{display:block;width:100%;height:520px;border:0;background:#edf2ff}
 @media(max-width:820px){main{grid-template-columns:1fr;padding-top:28px;gap:16px}header,main{padding-inline:16px}header b{font-size:17px}nav{gap:8px}iframe{height:480px}}
+.entry{max-width:1132px;margin:32px auto 0;padding:36px 24px;text-align:center;background:white;border:1px solid #dfe4ed;border-radius:26px}
+.entry img{width:72px}.entry h1{font-size:clamp(28px,4vw,44px);margin:10px 0}
+.entry p{max-width:580px;margin:12px auto 20px}.entry nav{flex-wrap:wrap;justify-content:center}
+.entry nav a{padding:13px 22px;border-radius:32px;background:#eff1f5;color:#161719}
+.entry nav a:first-child{background:#17181b;color:white}
+.entry nav a:hover{opacity:.85;text-decoration:none}
+.entry .help{margin-top:20px;font-size:14px}main{padding-top:32px}
+@media(max-width:1180px){.entry{margin:18px 16px 0}}
+@media(max-width:540px){.entry{padding:22px 14px}.entry nav a{width:100%}header{padding:14px}header nav{font-size:14px}}
 </style>
 <header><b><img src="./assets/cursor.svg" alt=""> VS Cursor</b><nav><a href="https://vsotah.net/ai/cursor">VSotah ↗</a><a href="https://github.com/Buddhacoin/vs-cursor">GitHub</a></nav></header>
+<section class="entry" lang="ru" aria-labelledby="welcome">
+<img src="./assets/cursor.svg" alt="">
+<h1 id="welcome">Поговорите с VS Cursor</h1>
+<p>Откройте VS Chat в браузере или помогите проверить ответы экспериментальной модели Seed. Устанавливать приложение не нужно.</p>
+<nav aria-label="Участие"><a href="https://vsotah.net/ai?model=cursor">Открыть VS Chat ↗</a>
+<a href="./community/play.html">Проверить ответы Seed</a></nav>
+<div class="help">В чате отвечает VS Lite. Переписка не попадает в игру.<br>
+<a href="https://github.com/Buddhacoin/vs-cursor/issues/new?template=assistant.md">Предложить учебный пример ↗</a> · Только вымышленные данные. Заявка публичная.</div>
+</section>
 <main><section><small>01 / OPEN WEIGHTS</small>
-<h1 id="title">What shall we build?</h1>
+<h2 id="title">What shall we build?</h2>
 <p id="info">A small neural network picks one of five ready-made apps. Your prompt stays in this browser.</p>
 <form><textarea maxlength="500" required rows="3" aria-label="Prompt">Make a todo list</textarea>
 <div id="examples"></div>

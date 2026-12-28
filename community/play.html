@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Школа Seed · VSotah</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f6;color:#191918;font:16px/1.45 system-ui,sans-serif}
+main{width:min(580px,94%);margin:4vh auto}header,section,nav{display:flex;align-items:center;gap:12px}
+header{margin:0 6px 22px;font-size:19px;letter-spacing:-.4px}img{width:38px}small{font-size:14px;color:#535451}
+header small{margin-left:auto}article{padding:clamp(16px,5vw,32px);border:1px solid #e6e5df;background:white;border-radius:26px;box-shadow:0 8px 26px #332b1608}
+nav{justify-content:space-between;font-size:14px;font-weight:600}progress{width:100%;height:7px;accent-color:#147451;margin:10px 0 16px}
+h1{font:500 clamp(26px,5vw,34px)/1.18 Georgia,serif;letter-spacing:-.6px;margin:6px 0 18px}
+p{margin:10px 0}section{background:#f4f4f1;border-radius:16px;padding:12px 14px;margin:18px 0}
+#options{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+button,a{display:block;padding:14px 8px;border:1px solid #dcdcd7;border-radius:16px;color:inherit;background:white;font:600 16px system-ui;cursor:pointer;text-align:center;text-decoration:none}
+button:enabled:hover{background:#eeefed}button:disabled{opacity:1;cursor:default}
+.yes{background:#e2f5e9;color:#125436}.no{background:#fbe8e0;color:#883415}
+#next,a{width:100%;background:#191918;color:white;margin-top:12px}#next:hover,a:hover{background:#353534}
+[hidden]{display:none}footer{margin:16px 10px;color:#555;font-size:14px}#note{font-size:15px}
+</style>
+<main><header><img src="../assets/cursor.svg" alt=""><b>Школа Seed</b><small><a style="margin:0;padding:9px 14px" href="https://vsotah.net/ai?model=cursor">VS Chat ↗</a></small></header>
+<article><nav><span id="step"></span><span id="score"></span></nav><progress max="5" value="0"></progress>
+<p id="story"></p><h1 id="question">Загружаем задания…</h1>
+<section><img src="../assets/cursor.svg" alt=""><div><small>Ответ Seed 0.5b</small><br><b id="guess"></b></div></section>
+<b id="label">Какой ответ верный?</b><div id="options"></div>
+<div role="status" id="note"></div>
+<a id="share" target="_blank" rel="noopener noreferrer" hidden>Открыть черновик на GitHub ↗</a>
+<button id="next" hidden>Дальше →</button></article>
+<footer>Пять заданий с записанными ответами модели. Читай события по порядку. Если точное место неизвестно, выбери «Нет данных». Баллы остаются в этой вкладке.</footer></main>
+<script type="module">
+import {choices,review} from './game.mjs';
+const cards=await (await fetch('./rounds.json')).json().catch(()=>{
+  document.querySelector('#question').textContent='Не удалось загрузить задания. Обновите страницу.';
+  return [];
+});
+const $=s=>document.querySelector(s);
+const next=$('#next'), share=$('#share'), options=$('#options');
+let queue, index, points, fixes;
+function start(){
+  const sample=(wrong,n)=>{
+    const pool=cards.map((c,id)=>id).filter(id=>(cards[id].expected!==cards[id].prediction)===wrong);
+    return Array.from({length:n},()=>pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+  };
+  queue=[...sample(true,2),...sample(false,3)];
+  for(let i=4;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [queue[i],queue[j]]=[queue[j],queue[i]];
+  }
+  index=points=0;fixes=[];share.hidden=true;show();
+}
+function show(){
+  next.hidden=true;options.replaceChildren();
+  $('#score').textContent=points+' / 5 верно';
+  $('progress').value=index;
+  for(const s of ['section','#label']) $(s).hidden=index===5;
+  if(index===5){
+    $('#step').textContent='Раунд завершён';
+    $('#story').textContent='Исправлений для проверки — '+fixes.length;
+    $('#question').textContent=points===5?'Все пять верно!':'Ещё один раунд?';
+    $('#note').textContent='Ничего не отправлено.';
+    if(fixes.length){
+      const code='seed05b:'+fixes.join(',');
+      review(cards,code);
+      share.href='https://github.com/Buddhacoin/vs-cursor/issues/new?'+new URLSearchParams({title:'Seed 0.5b · Проверка ответов',body:code});
+      share.hidden=false;
+      $('#note').textContent+=' В черновике только коды заданий и ответов. После публикации запись и имя профиля будут видны всем. Примеры проходят проверку до обучения.';
+    }
+    next.hidden=false;next.textContent='Играть ещё';return;
+  }
+  const id=queue[index], card=cards[id], split=card.q.lastIndexOf('.')+1;
+  $('#step').textContent='Задание '+(index+1)+' из 5';
+  $('#story').textContent=card.q.slice(0,split);
+  $('#question').textContent=card.q.slice(split);
+  $('#guess').textContent=card.prediction;
+  $('#note').textContent='';
+  const answers=choices(card);
+  answers.forEach((text,i)=>{
+    const b=document.createElement('button');b.textContent=text;
+    b.onclick=()=>{
+      for(const item of options.children){item.disabled=true;if(item.textContent===card.expected)item.className='yes'}
+      const ok=text===card.expected, error=card.prediction!==card.expected;
+      if(ok){points++;if(error)fixes.push(id+'-'+i)}else b.className='no';
+      $('#note').textContent=ok?(error?'Верно! Ты заметил ошибку Seed.':'Верно! Seed тоже справилась.'):'Правильный ответ — '+card.expected;
+      $('#score').textContent=points+' / 5 верно';$('progress').value=index+1;
+      next.textContent=index===4?'Итоги':'Дальше →';next.hidden=false;
+    };
+    options.append(b);
+  });
+}
+next.onclick=()=>{if(index===5)start();else{index++;show()}};
+if(cards.length)start();
+</script></html>
