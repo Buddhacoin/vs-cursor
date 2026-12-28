@@ -1,54 +1,24 @@
 <!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VS Cursor · Open weights</title>
-<link rel="icon" href="./assets/cursor.svg">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f6f7fb;color:#142345;font:16px/1.5 system-ui,sans-serif}
-header,main{max-width:1180px;padding:24px;margin:auto}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
-header{border-bottom:1px solid #dfe4ed}a{color:#2449b5;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
-header b{font-size:20px;letter-spacing:-.7px}header b{display:flex;gap:10px;align-items:center}header img{width:38px}main{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding-top:6vh}
-section{min-width:0}small{font:600 12px monospace;letter-spacing:1px;color:#3656b8}
-#title{font-size:clamp(36px,4.4vw,60px);letter-spacing:-.055em;line-height:1.04;margin:18px 0}
-p,footer{color:#51617b}textarea,button{font:inherit;border:1px solid #ccd5e5;border-radius:12px;background:white;color:inherit;padding:12px}
-textarea{display:block;width:100%;margin:24px 0 10px;resize:vertical;font-size:18px}
-button{cursor:pointer;padding:7px 12px;font-size:14px}button:hover{border-color:#375af0}
-#examples{display:flex;gap:6px;flex-wrap:wrap}
-#run{width:100%;font-size:17px;font-weight:600;padding:14px;margin:18px 0;background:#2851e6;color:white}
-button:disabled{opacity:.5}#status{min-height:44px;font-size:14px}
-aside{background:white;border:1px solid #dce3f2;border-radius:22px;overflow:hidden;box-shadow:0 12px 40px #1939680a}
-footer{padding:18px 22px;font-size:14px}iframe{display:block;width:100%;height:520px;border:0;background:#edf2ff}
-@media(max-width:820px){main{grid-template-columns:1fr;padding-top:28px;gap:16px}header,main{padding-inline:16px}header b{font-size:17px}nav{gap:8px}iframe{height:480px}}
-.entry{max-width:1132px;margin:32px auto 0;padding:36px 24px;text-align:center;background:white;border:1px solid #dfe4ed;border-radius:26px}
-.entry img{width:72px}.entry h1{font-size:clamp(28px,4vw,44px);margin:10px 0}
-.entry p{max-width:580px;margin:12px auto 20px}.entry nav{flex-wrap:wrap;justify-content:center}
-.entry nav a{padding:13px 22px;border-radius:32px;background:#eff1f5;color:#161719}
-.entry nav a:first-child{background:#17181b;color:white}
-.entry nav a:hover{opacity:.85;text-decoration:none}
-.entry .help{margin-top:20px;font-size:14px}main{padding-top:32px}
-@media(max-width:1180px){.entry{margin:18px 16px 0}}
-@media(max-width:540px){.entry{padding:22px 14px}.entry nav a{width:100%}header{padding:14px}header nav{font-size:14px}}
-</style>
-<header><b><img src="./assets/cursor.svg" alt=""> VS Cursor</b><nav><a href="https://vsotah.net/ai/cursor">VSotah ↗</a><a href="https://github.com/Buddhacoin/vs-cursor">GitHub</a></nav></header>
-<section class="entry" lang="ru" aria-labelledby="welcome">
-<img src="./assets/cursor.svg" alt="">
-<h1 id="welcome">Поговорите с VS Cursor</h1>
-<p>Откройте VS Chat в браузере или помогите проверить ответы экспериментальной модели Seed. Устанавливать приложение не нужно.</p>
-<nav aria-label="Участие"><a href="https://vsotah.net/ai?model=cursor">Открыть VS Chat ↗</a>
-<a href="./community/play.html">Проверить ответы Seed</a></nav>
-<div class="help">В чате отвечает VS Lite. Переписка не попадает в игру.<br>
-<a href="https://github.com/Buddhacoin/vs-cursor/issues/new?template=assistant.md">Предложить учебный пример ↗</a> · Только вымышленные данные. Заявка публичная.</div>
-</section>
-<main><section><small>01 / OPEN WEIGHTS</small>
-<h2 id="title">What shall we build?</h2>
-<p id="info">A small neural network picks one of five ready-made apps. Your prompt stays in this browser.</p>
-<form><textarea maxlength="500" required rows="3" aria-label="Prompt">Make a todo list</textarea>
-<div id="examples"></div>
-<button id="run" disabled>Build →</button></form>
-<div role="status" id="status">Loading model…</div>
-<a id="feedback" href="https://github.com/Buddhacoin/vs-cursor/issues/new/choose">Suggest an improvement ↗</a></section>
-<aside><footer><span id="preview">Preview</span><a id="save" hidden>Download HTML ↓</a></footer>
-<iframe sandbox="allow-scripts allow-forms" title="App"></iframe></aside></main>
-<script type="module" src="./src/demo.mjs"></script>
-</html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Научите Seed искать жителей города. Три урока, десять испытаний и вызов другу. Обучение в браузере.">
+<title>VS Cursor · Лаборатория Seed</title>
+<link rel="icon" href="assets/cursor.svg"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="seed.css">
+<aside id="sidebar">
+<div class="brand"><img src="assets/cursor.svg" alt=""><b>VS Cursor</b><button data-home aria-label="Лаборатория">⌄</button></div>
+<nav class="tabs"><button class="active" data-chat data-icon="chat">Чат</button><button data-code data-icon="code">Код</button></nav>
+<nav class="links"><button data-chat data-icon="edit">Новый чат</button><button data-home data-icon="book">Лаборатория</button><button data-game data-icon="compass">Следопыт</button></nav>
+<h3>История на устройстве</h3><div id="history"></div>
+<footer><img src="assets/cursor.svg" width="30" alt=""> Seed 0.5b · Локально</footer>
+</aside><div class="shade"></div>
+<main><header><button id="menu" aria-label="Меню" data-icon="menu"></button><span>VS Cursor　 〉　<span id="title">Лаборатория</span></span><button class="back" data-chat>←　К чату</button></header>
+<div class="wrap" id="home">
+<section class="hero"><small>&gt;_ ЛАБОРАТОРИЯ</small><h1>VS Cursor</h1><p>Научите Seed находить людей в городе. Модель учится прямо в вашем браузере.</p></section>
+<h2>Симулятор обучения</h2>
+<article class="card"><div class="row"><img src="assets/cursor.svg" alt=""><b>Вырастить Следопыта</b><small>Seed 0.5b</small></div>
+<p id="invite">Три урока, десять новых историй. Сравните результат до и после обучения и бросьте вызов другу.</p>
+<div class="row"><button class="primary" data-game data-icon="play">Начать игру</button><button data-chat data-icon="chat">Чат с Seed</button><span class="meta">Без регистрации</span></div></article>
+<h2>Открытая модель</h2>
+<div class="tiles"><a href="weights/seed/reading.safetensors" download data-icon="down">Скачать веса</a><a href="https://github.com/Buddhacoin/vs-cursor" data-icon="git">GitHub</a><a href="playground.html" data-icon="code">Создать приложение</a></div>
+</div>
+<div class="wrap" id="active" hidden></div></main>
+<script type="module" src="src/lab.mjs"></script></html>

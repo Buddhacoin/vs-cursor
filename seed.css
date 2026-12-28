@@ -1,0 +1,52 @@
+#history{color:var(--muted);padding:0 12px;font-size:13px}#history button{color:var(--ink);padding-left:0;font-size:14px}
+.chat.wrap{margin-top:0;display:flex;flex-direction:column;height:calc(100dvh - 72px);max-width:760px;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+.chat>.row{display:flex;justify-content:space-between;font-size:14px;align-items:center}
+#forget,.actions button,#helper{color:var(--muted);font-size:13px}
+#log{flex:1;overflow:auto;padding:16px 3px;overflow-wrap:anywhere;white-space:pre-wrap;font-size:17px}
+#log:empty{background:url(assets/cursor.svg) center 44% / 108px no-repeat}
+#log section{margin-bottom:24px;animation:appear .24s ease}
+@keyframes appear{from{opacity:0;transform:translateY(4px)}}
+#log small{display:block;color:var(--muted);margin:7px 0}
+.mine{text-align:right}.vs-ai-user-bubble{display:inline-block;background:#eeede7;padding:12px 17px;border-radius:20px;max-width:90%;text-align:left}
+.actions button{margin:8px 12px 0 0}.actions button:hover,#helper button{text-decoration:underline}
+#helper{padding:10px 0}#helper button{color:var(--rust)}
+[data-ai-composer-bubble]{background:white;padding:13px;border:1px solid var(--line);border-radius:24px;box-shadow:0 4px 20px #00000008}
+#entry textarea{width:100%;font:16px/1.5 system-ui;outline:0;resize:none;border:0;min-height:42px}
+#entry [data-ai-popup],#entry [data-ai-model-picker] svg{display:none}
+[data-ai-composer-bubble]>div:last-child{display:flex;justify-content:flex-end;align-items:center;gap:12px}
+#entry [data-state]{background:#19191b;color:white;border-radius:50%;width:36px;height:36px}
+#entry [data-ai-model-picker]{opacity:1;font-size:14px;cursor:default}
+.map{background:url(assets/expedition.svg) right bottom / auto 100% no-repeat;padding:32px 0;margin-bottom:16px}
+.map small{color:var(--rust);font:13px monospace}.map h1{font:600 clamp(38px,6vw,58px) Georgia;letter-spacing:-.05em;margin:12px 0}
+progress{accent-color:var(--rust);height:6px;max-width:100%}
+.game article>b{font-size:21px;font-weight:500}.game .card p{font-size:17px}
+#options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+#options button{border:1px solid var(--line);min-height:46px;border-radius:12px}
+#options button.primary{opacity:1}
+#result button{display:flex;margin-top:12px}
+@media(max-width:650px){.map{background-size:66% auto;background-position:right bottom}.map small{background:var(--paper)}.game.wrap{margin-top:0}}
+.trail,.choose{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.trail{margin:0 0 22px;gap:4px;color:#736c61;font-size:13px}
+.trail span{background:#f1efe9;flex:auto;padding:8px 0;text-align:center;border-radius:10px}
+.trail .filled{background:#f7e6db;color:#933818}
+#swap,#reset,summary{font-size:14px;color:var(--rust);cursor:pointer}
+#report p{border-top:1px solid var(--line);padding-top:12px;font-size:15px}
+#status{overflow-wrap:anywhere}
+@media(max-width:420px){.chat>.row{font-size:12px}#reset,#forget{font-size:12px}.trail{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#log section{animation:none}}
+.game.wrap{max-width:680px;margin-top:8px}
+.game .map{padding:0;background:none;margin-bottom:12px}
+.game .map h1{font-size:clamp(28px,5vw,39px);margin:2px 0 10px}
+.map>svg{display:block;width:100%;border-radius:16px}
+.game progress{width:100%;height:5px;max-width:none;display:block;margin:10px 0}
+.scout{animation:hop .65s ease-out both}
+.blink{animation:wink 3.2s infinite}
+.lit{animation:shine .35s ease-out both}
+@keyframes shine{from{opacity:0}to{opacity:1;filter:drop-shadow(0 0 6px #ff9a37)}}
+@keyframes hop{0%{transform:translate(-48px,-32px)}65%{transform:translateY(3px)}80%{transform:translateY(-8px)}}
+@keyframes wink{0%,88%,95%,100%{transform:scaleY(1)}92%{transform:scaleY(.08)}}
+.stamp{padding:14px;background:#fffefa;filter:drop-shadow(0 3px 6px #65421919);border:7px dotted var(--paper);box-shadow:inset 0 0 0 2px #fffefa;transform:rotate(-1deg);margin:10px 0 22px}
+.stamp svg{display:block;width:100%}.stamp b{display:flex;justify-content:space-between;font:600 19px Georgia;margin-top:10px;color:var(--rust)}
+@media(max-width:600px){.game article>b{font-size:18px}.game .card p{margin:8px 0;font-size:15px}.trail{margin-bottom:10px}.game .map h1{margin-bottom:6px}.game .card{padding:14px}.game .card .row img{width:24px;height:24px}#options{margin:8px 0}.stamp b{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.lit,.scout,.blink{animation:none}}
+#teach{font-size:14px;color:var(--rust)}#teach button{background:#f6e8df;border-radius:20px;padding:8px 14px}

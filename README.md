@@ -6,9 +6,9 @@
   <p><a href="https://buddhacoin.github.io/vs-cursor/"><b>Try the live demo</b></a> &nbsp; / &nbsp; <a href="https://github.com/Buddhacoin/vs-cursor/releases/download/v0.1.0/model.json">Download weights</a> &nbsp; / &nbsp; <a href="https://vsotah.net/ai/cursor">Explore VSotah</a></p>
 </div>
 
-**[Chat with VS Cursor in your browser](https://vsotah.net/ai?model=cursor)** · [Проверить ответы Seed](https://buddhacoin.github.io/vs-cursor/community/play.html)
+**[Chat with VS Cursor in your browser](https://buddhacoin.github.io/vs-cursor/?chat=1)** · [Вырастить Следопыта](https://buddhacoin.github.io/vs-cursor/?game=1)
 
-VS Chat opens on VSotah with VS Lite selected. No desktop installation is required. The separate Russian practice round uses recorded Seed 0.5b answers. Playing requires no sign-in. Only an explicit GitHub submission publishes a review request. Never paste private conversations into public issues.
+The browser lab runs [Seed 0.5b](weights/seed/) on-device using the shared VS Chat composer, bubbles and local history. It answers a narrow set of location questions, for example “Анна в парке. Иван в саду. Где Иван?”. Each game starts from the published checkpoint. Three verified lessons update 7,936 attention and output weights locally. The same ten other tasks measure performance before and after. Training can reduce accuracy. Challenge links include only a scenario number and self-reported score. No private chat data or model updates are uploaded. The original model.json download above is the separate app router.
 
 **[Help improve VS Lite](community/)** · Review multilingual examples, contribute a correction or test a local assistant. The open weights linked above belong to the five-template router.
 
@@ -44,7 +44,7 @@ Today, we are taking our first step. There is still a great deal of work, experi
 
 ## Start small. See the whole thing work.
 
-Type **“Make a todo list”** in the [playground](https://buddhacoin.github.io/vs-cursor/). Try the result, download a single HTML file and open it offline.
+Type **“Make a todo list”** in the [playground](https://buddhacoin.github.io/vs-cursor/playground.html). Try the result, download a single HTML file and open it offline.
 
 | Tasks | Counter | Calculator | Timer | Notes |
 | :---: | :---: | :---: | :---: | :---: |
@@ -64,7 +64,7 @@ cd vs-cursor
 node cli.mjs "Make a todo list" tasks.html
 ```
 
-Open `tasks.html` in your browser. The CLI will never overwrite an existing file. To serve the playground locally, run `python3 -m http.server 8000 --bind 127.0.0.1` and open http://127.0.0.1:8000.
+Open `tasks.html` in your browser. The CLI will never overwrite an existing file. To serve the playground locally, run `python3 -m http.server 8000 --bind 127.0.0.1` and open http://127.0.0.1:8000/playground.html.
 
 ## Check our work
 
