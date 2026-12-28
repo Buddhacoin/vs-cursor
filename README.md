@@ -10,7 +10,7 @@
 
 **Can your pet pick the next block before you do?** Build a riverside path with alternating wood and stone. Once your pet catches on, switch to brick. Watch how many guesses it takes to break the old habit.
 
-[![Twittli gameplay in River Valley](assets/twittli.png)](https://twittli.com/)
+[![Twittli concept art — a builder and their AI pet by the bridge](assets/twittli.jpg)](https://twittli.com/)
 
 **[Play Twittli](https://twittli.com/)** · [Explore the game client](https://github.com/Buddhacoin/twittli) · [Read the trainer](src/dialogue.mjs) · [Reproduce the experiment](tests/builder.test.mjs)
 
