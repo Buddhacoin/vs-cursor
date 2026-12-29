@@ -24,9 +24,9 @@ Twittli is the model behind the browser chat and the pet in the game of the same
 
 ## Browser lab
 
-**[Chat with VS Cursor in your browser](https://buddhacoin.github.io/vs-cursor/?chat=1)** · [Вырастить Следопыта](https://buddhacoin.github.io/vs-cursor/?game=1)
+**[Chat with VS Cursor in your browser](https://twittli.com/cursor/?chat=1)** · [Начать игру](https://twittli.com/?lang=ru)
 
-The browser chat uses the [Twittli dialogue checkpoint](weights/seed/dialogue.safetensors) for short exchanges and addition. The separate Следопыт game uses a [reading checkpoint](weights/seed/reading.safetensors) for location questions. Each game starts from the published checkpoint. Three verified lessons update 7,936 attention and output weights locally. The same ten other tasks measure performance before and after. Training can reduce accuracy. Challenge links include only a scenario number and self-reported score. No private chat data or model updates are uploaded. The original model.json download above is the separate app router.
+The browser chat uses the [Twittli dialogue checkpoint](weights/seed/dialogue.safetensors) for short exchanges and addition. Chat history stays in the current browser on the site where it was created. The original model.json download above is the separate app router.
 
 **[Help improve VS Lite](community/)** · Review multilingual examples, contribute a correction or test a local assistant. The open weights linked above belong to the five-template router.
 
