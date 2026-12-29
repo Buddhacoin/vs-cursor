@@ -3,7 +3,7 @@
   <h1>VS Cursor</h1>
   <p><strong>Chat and code with AI models.</strong></p>
   <p>Open weights · Local inference · Apache 2.0</p>
-  <p><a href="https://buddhacoin.github.io/vs-cursor/"><b>Try the live demo</b></a> &nbsp; / &nbsp; <a href="https://github.com/Buddhacoin/vs-cursor/releases/download/v0.1.0/model.json">Download weights</a> &nbsp; / &nbsp; <a href="https://vsotah.net/ai/cursor">Explore VSotah</a></p>
+  <p><a href="https://twittli.com/cursor/"><b>Try the live demo</b></a> &nbsp; / &nbsp; <a href="https://github.com/Buddhacoin/vs-cursor/releases/download/v0.1.0/model.json">Download weights</a> &nbsp; / &nbsp; <a href="https://vsotah.net/ai/cursor">Explore VSotah</a></p>
 </div>
 
 ## Train Twittli as you build
@@ -62,7 +62,7 @@ Today, we are taking our first step. There is still a great deal of work, experi
 
 ## Start small. See the whole thing work.
 
-Type **“Make a todo list”** in the [playground](https://buddhacoin.github.io/vs-cursor/playground.html). Try the result, download a single HTML file and open it offline.
+Type **“Make a todo list”** in the [playground](https://twittli.com/cursor/playground.html). Try the result, download a single HTML file and open it offline.
 
 | Tasks | Counter | Calculator | Timer | Notes |
 | :---: | :---: | :---: | :---: | :---: |
